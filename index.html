@@ -3,713 +3,132 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>F0AX — Account</title>
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#101116">
+<title>F0AX — Welcome</title>
+
 <style>
-:root {
-  color-scheme: dark;
-  --bg:#101116;--panel:#191b23;--panel2:#222530;
-  --border:#303340;--text:#f3f4f8;--muted:#a0a4b3;
-  --accent:#9b8cff;--danger:#ff666f;--success:#63d69b;
+* {
+  box-sizing: border-box;
 }
-*{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--text);font-family:Inter,system-ui,sans-serif}
-button,input,textarea,select{font:inherit}
-button{cursor:pointer;border:1px solid var(--border);background:var(--panel2);color:var(--text);padding:10px 14px;border-radius:10px}
-button:hover{border-color:var(--accent)}
-button.primary{background:var(--accent);color:#111;border-color:var(--accent);font-weight:700}
-button.danger{color:var(--danger)}
-input,textarea{width:100%;padding:12px;color:var(--text);background:var(--panel);border:1px solid var(--border);border-radius:10px;outline:none}
-input:focus,textarea:focus{border-color:var(--accent)}
-textarea{min-height:110px;resize:vertical}
-label{display:block;color:var(--muted);font-size:13px;margin-bottom:7px}
-.field{margin-bottom:17px}
-a{color:var(--accent);text-decoration:none}
-a:hover{text-decoration:underline}
-header{height:65px;border-bottom:1px solid var(--border);display:flex;align-items:center;justify-content:space-between;padding:0 24px;background:#14151c}
-.logo{font-size:21px;font-weight:900;letter-spacing:-1px}
-.logo span{color:var(--accent)}
-header .right{display:flex;gap:10px;align-items:center}
-#layout{max-width:1150px;margin:35px auto;padding:0 20px;display:grid;grid-template-columns:225px minmax(0,1fr);gap:24px}
-nav{background:var(--panel);border:1px solid var(--border);border-radius:15px;padding:12px;height:fit-content;position:sticky;top:20px}
-nav a{display:block;padding:12px;color:var(--muted);border-radius:9px;margin:3px 0}
-nav a.active,nav a:hover{color:var(--text);background:var(--panel2);text-decoration:none}
-main{min-width:0;background:var(--panel);border:1px solid var(--border);border-radius:15px;padding:25px}
-h1{margin:0 0 8px;font-size:26px}
-h2{font-size:17px}
-.subtitle{color:var(--muted);margin:0 0 25px}
-.card{background:var(--panel2);border:1px solid var(--border);border-radius:12px;padding:17px;margin:14px 0}
-.row{display:flex;align-items:center;gap:12px}
-.row.between{justify-content:space-between}
-.row.wrap{flex-wrap:wrap}
-.grow{flex:1;min-width:0}
-.muted{color:var(--muted);font-size:13px}
-.status{margin:12px 0;color:var(--success);min-height:20px}
-.error{color:var(--danger)}
-.pill{font-size:12px;padding:5px 9px;border-radius:30px;background:#343746;color:var(--muted)}
-.pill.good{color:var(--success);background:#18352b}
-.avatar{width:66px;height:66px;border-radius:18px;object-fit:cover;background:var(--panel2)}
-.banner-preview{height:120px;background:var(--panel2);border-radius:12px;background-size:cover;background-position:center;margin-bottom:17px}
-.item-icon{width:43px;height:43px;display:grid;place-items:center;background:#343746;border-radius:12px;font-weight:800;flex-shrink:0}
-.actions{display:flex;gap:8px;flex-wrap:wrap}
-.empty{color:var(--muted);text-align:center;padding:35px 10px}
-@media(max-width:700px){
-#layout{grid-template-columns:1fr;margin-top:18px}
-nav{position:static;display:flex;overflow-x:auto}
-nav a{white-space:nowrap}
-main{padding:18px}
-header{padding:0 15px}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  display: grid;
+  place-items: center;
+  padding: 20px;
+  background: #101116;
+  color: #f5f5fa;
+  font-family: Inter, system-ui, sans-serif;
+}
+
+.container {
+  width: 100%;
+  max-width: 390px;
+  text-align: center;
+}
+
+.logo {
+  font-size: 42px;
+  font-weight: 900;
+  letter-spacing: -3px;
+  margin-bottom: 8px;
+}
+
+.logo span {
+  color: #9b8cff;
+}
+
+.subtitle {
+  color: #9294a3;
+  font-size: 14px;
+  margin-bottom: 35px;
+}
+
+h1 {
+  font-size: 25px;
+  margin-bottom: 10px;
+}
+
+.description {
+  color: #9294a3;
+  font-size: 14px;
+  margin-bottom: 30px;
+  line-height: 1.6;
+}
+
+.buttons {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+button {
+  width: 100%;
+  padding: 14px;
+  border-radius: 12px;
+  border: 1px solid #343643;
+  background: #1b1d27;
+  color: white;
+  font-size: 15px;
+  font-weight: 650;
+  cursor: pointer;
+  transition: .2s;
+}
+
+button:hover {
+  background: #292c39;
+  transform: translateY(-1px);
+}
+
+button.primary {
+  background: #9b8cff;
+  border-color: #9b8cff;
+  color: #111019;
+}
+
+button.primary:hover {
+  background: #ad9fff;
+}
+
+.footer {
+  margin-top: 35px;
+  color: #656878;
+  font-size: 12px;
 }
 </style>
 </head>
+
 <body>
 
-<header>
+<main class="container">
+
   <div class="logo">F0<span>AX</span></div>
-  <div class="right">
-    <span id="userEmail" class="muted"></span>
-    <button id="logoutBtn">Sign out</button>
+  <div class="subtitle">F0 Account eXchange</div>
+
+  <h1>Welcome to F0AX</h1>
+
+  <p class="description">
+    One account for your F0 ecosystem.
+    Sign in or create an account to get started.
+  </p>
+
+  <div class="buttons">
+    <button class="primary" onclick="location.href='/login'">
+      Sign in
+    </button>
+
+    <button onclick="location.href='/signup'">
+      Create account
+    </button>
   </div>
-</header>
 
-<div id="layout">
-<nav>
-<a href="/account/editor" data-route="/account/editor">Profile editor</a>
-<a href="/account/editor/links" data-route="/account/editor/links">Profile links</a>
-<a href="/account/services" data-route="/account/services">Services</a>
-<a href="/account/badges" data-route="/account/badges">Badges</a>
-<a href="/" data-route="/">Public homepage</a>
-</nav>
+  <div class="footer">
+    F0AX · Powered by Supabase
+  </div>
 
-<main>
-<div id="status" class="status">Loading F0AX...</div>
-<div id="page"></div>
 </main>
-</div>
 
-<script>
-"use strict";
-
-/* CONFIG */
-
-const SUPABASE_URL = "https://rlhberrplqrhkmhkodhm.supabase.co";
-const SUPABASE_KEY = "sb_publishable_6rycYVFmnLVLMhmWcI4mpA_hhvPndMR";
-
-const f0axClient = window.supabase.createClient(
-  SUPABASE_URL,
-  SUPABASE_KEY
-);
-
-/* ELEMENTS */
-
-const page = document.getElementById("page");
-const statusBox = document.getElementById("status");
-const userEmail = document.getElementById("userEmail");
-
-let currentUser = null;
-let profile = null;
-let serviceCatalog = [];
-let badgeCatalog = [];
-let redirecting = false;
-let started = false;
-
-/* HELPERS */
-
-function escapeHTML(value) {
-  return String(value ?? "").replace(/[&<>"']/g, char => ({
-    "&":"&amp;",
-    "<":"&lt;",
-    ">":"&gt;",
-    '"':"&quot;",
-    "'":"&#39;"
-  })[char]);
-}
-
-function message(text, error = false) {
-  statusBox.textContent = text;
-  statusBox.className = error ? "status error" : "status";
-}
-
-function validURL(value) {
-  try {
-    const url = new URL(value);
-    return url.protocol === "https:" || url.protocol === "http:";
-  } catch {
-    return false;
-  }
-}
-
-function getRoute() {
-  return location.pathname.replace(/\/+$/, "") || "/";
-}
-
-function redirectToLogin() {
-  if (redirecting) return;
-  redirecting = true;
-  location.replace("/login");
-}
-
-/* ROUTING */
-
-function navigate(path) {
-  if (redirecting) return;
-  history.pushState({}, "", path);
-  renderRoute();
-}
-
-document.addEventListener("click", event => {
-  const link = event.target.closest("a[data-route]");
-  if (!link) return;
-
-  event.preventDefault();
-  navigate(link.dataset.route);
-});
-
-window.addEventListener("popstate", renderRoute);
-
-/* AUTH */
-
-document.getElementById("logoutBtn").addEventListener("click", async () => {
-  const { error } = await f0axClient.auth.signOut();
-
-  if (error) {
-    message(error.message, true);
-    return;
-  }
-
-  redirectToLogin();
-});
-
-/*
-Only react to an actual sign-out.
-INITIAL_SESSION and TOKEN_REFRESHED are deliberately ignored.
-*/
-
-f0axClient.auth.onAuthStateChange(event => {
-  if (event === "SIGNED_OUT") {
-    redirectToLogin();
-  }
-});
-
-/* PROFILE */
-
-async function loadProfile() {
-  const { data, error } = await f0axClient
-    .from("profiles")
-    .select("*")
-    .eq("id", currentUser.id)
-    .maybeSingle();
-
-  if (error) throw error;
-
-  if (data) {
-    profile = data;
-    return;
-  }
-
-  const metadata = currentUser.user_metadata || {};
-
-  const suggestedName =
-    metadata.user_name ||
-    metadata.preferred_username ||
-    currentUser.email?.split("@")[0] ||
-    "user";
-
-  const username = (
-    String(suggestedName).toLowerCase()
-      .replace(/[^a-z0-9_-]/g, "")
-      .slice(0, 24) || "user"
-  ) + "-" + currentUser.id.slice(0, 6);
-
-  const { data: created, error: createError } = await f0axClient
-    .from("profiles")
-    .insert({
-      id: currentUser.id,
-      username,
-      display_name: metadata.full_name || metadata.name || suggestedName,
-      badges: [],
-      services: {}
-    })
-    .select()
-    .single();
-
-  if (createError) throw createError;
-
-  profile = created;
-}
-
-async function loadCatalogs() {
-  const [servicesResult, badgesResult] = await Promise.all([
-    f0axClient.from("services").select("*").eq("enabled", true),
-    f0axClient.from("badges").select("*")
-  ]);
-
-  if (servicesResult.error) throw servicesResult.error;
-  if (badgesResult.error) throw badgesResult.error;
-
-  serviceCatalog = servicesResult.data || [];
-  badgeCatalog = badgesResult.data || [];
-}
-
-/* NAVIGATION */
-
-function updateNavigation(route) {
-  document.querySelectorAll("nav a").forEach(link => {
-    link.classList.toggle("active", link.dataset.route === route);
-  });
-}
-
-async function renderRoute() {
-  if (!currentUser || !profile) return;
-
-  const route = getRoute();
-  updateNavigation(route);
-  message("");
-
-  try {
-    if (route === "/account/editor") return await renderProfileEditor();
-    if (route === "/account/editor/links") return await renderLinksEditor();
-    if (route === "/account/services") return await renderServices();
-    if (route === "/account/badges") return await renderBadges();
-
-    page.innerHTML = `
-      <h1>F0AX Account</h1>
-      <p class="subtitle">Manage your F0AX identity.</p>
-      <div class="card">
-        <a href="/account/editor" data-route="/account/editor">Open profile editor</a>
-      </div>
-    `;
-  } catch (error) {
-    console.error(error);
-    message(error.message || "Something went wrong.", true);
-  }
-}
-
-/* PROFILE EDITOR */
-
-async function renderProfileEditor() {
-  const p = profile;
-
-  page.innerHTML = `
-    <h1>Profile editor</h1>
-    <p class="subtitle">Manage your public F0AX profile.</p>
-
-    <div class="banner-preview" id="bannerPreview"
-      style="${p.banner_url && validURL(p.banner_url)
-        ? `background-image:url('${escapeHTML(p.banner_url)}')`
-        : ""}">
-    </div>
-
-    <div class="field">
-      <label>Banner image URL</label>
-      <input id="banner" value="${escapeHTML(p.banner_url)}"
-        placeholder="https://example.com/banner.png">
-    </div>
-
-    <div class="row" style="margin-bottom:20px">
-      <img class="avatar" id="avatarPreview"
-        src="${escapeHTML(p.avatar_url || "")}"
-        onerror="this.style.visibility='hidden'">
-      <div class="grow">
-        <label>Profile picture URL</label>
-        <input id="avatar" value="${escapeHTML(p.avatar_url)}"
-          placeholder="https://example.com/avatar.png">
-      </div>
-    </div>
-
-    <div class="field">
-      <label>Username</label>
-      <input id="username" maxlength="32"
-        value="${escapeHTML(p.username)}">
-    </div>
-
-    <div class="field">
-      <label>Display name</label>
-      <input id="displayName" maxlength="60"
-        value="${escapeHTML(p.display_name)}">
-    </div>
-
-    <div class="field">
-      <label>Bio</label>
-      <textarea id="bio" maxlength="500">${escapeHTML(p.bio)}</textarea>
-    </div>
-
-    <div class="field">
-      <label>Location</label>
-      <input id="location" maxlength="100"
-        value="${escapeHTML(p.location)}">
-    </div>
-
-    <div class="field">
-      <label>Pronouns</label>
-      <input id="pronouns" maxlength="50"
-        value="${escapeHTML(p.pronouns)}">
-    </div>
-
-    <div class="field">
-      <label>Gender</label>
-      <input id="gender" maxlength="60"
-        value="${escapeHTML(p.gender)}">
-    </div>
-
-    <div class="actions">
-      <button class="primary" id="saveProfile">Save changes</button>
-      <button id="viewProfile">View public profile</button>
-    </div>
-  `;
-
-  document.getElementById("banner").addEventListener("input", event => {
-    const value = event.target.value;
-    document.getElementById("bannerPreview").style.backgroundImage =
-      validURL(value) ? `url("${value}")` : "";
-  });
-
-  document.getElementById("avatar").addEventListener("input", event => {
-    const img = document.getElementById("avatarPreview");
-    img.style.visibility = "visible";
-    img.src = validURL(event.target.value) ? event.target.value : "";
-  });
-
-  document.getElementById("viewProfile").onclick = () => {
-    window.open("/u/" + encodeURIComponent(profile.username), "_blank");
-  };
-
-  document.getElementById("saveProfile").onclick = async () => {
-    const username = document.getElementById("username").value.trim().toLowerCase();
-
-    if (!/^[a-z0-9_-]{3,32}$/.test(username)) {
-      return message("Username must be 3–32 characters and use letters, numbers, _ or -.", true);
-    }
-
-    const avatar = document.getElementById("avatar").value.trim();
-    const banner = document.getElementById("banner").value.trim();
-
-    if (avatar && !validURL(avatar)) return message("Invalid avatar URL.", true);
-    if (banner && !validURL(banner)) return message("Invalid banner URL.", true);
-
-    const updates = {
-      username,
-      display_name: document.getElementById("displayName").value.trim(),
-      avatar_url: avatar || null,
-      banner_url: banner || null,
-      bio: document.getElementById("bio").value.trim(),
-      location: document.getElementById("location").value.trim() || null,
-      pronouns: document.getElementById("pronouns").value.trim() || null,
-      gender: document.getElementById("gender").value.trim() || null
-    };
-
-    const { data, error } = await f0axClient
-      .from("profiles")
-      .update(updates)
-      .eq("id", currentUser.id)
-      .select()
-      .single();
-
-    if (error) return message(error.message, true);
-
-    profile = data;
-    message("Profile saved successfully.");
-  };
-}
-
-/* PROFILE LINKS */
-
-async function renderLinksEditor() {
-  const { data: links, error } = await f0axClient
-    .from("links")
-    .select("*")
-    .eq("user_id", currentUser.id)
-    .order("id");
-
-  if (error) throw error;
-
-  page.innerHTML = `
-    <h1>Profile links</h1>
-    <p class="subtitle">Manage the links displayed on your public profile.</p>
-
-    <div class="card">
-      <h2>Add a link</h2>
-      <div class="field">
-        <label>Name</label>
-        <input id="linkName" placeholder="GitHub">
-      </div>
-      <div class="field">
-        <label>URL</label>
-        <input id="linkURL" placeholder="https://example.com">
-      </div>
-      <div class="field">
-        <label>Icon (optional)</label>
-        <input id="linkIcon" placeholder="github">
-      </div>
-      <div class="field">
-        <label>Description (optional)</label>
-        <input id="linkDescription" placeholder="My projects">
-      </div>
-      <button class="primary" id="addLink">Add link</button>
-    </div>
-
-    <h2>Your links (${links.length})</h2>
-    <div id="linksList">
-      ${links.length ? links.map(link => `
-        <div class="card">
-          <div class="row between">
-            <div class="grow">
-              <strong>${escapeHTML(link.name)}</strong>
-              <div class="muted">${escapeHTML(link.url)}</div>
-              <div class="muted">${escapeHTML(link.description)}</div>
-            </div>
-            <div class="actions">
-              <button data-edit="${link.id}">Edit</button>
-              <button class="danger" data-delete="${link.id}">Delete</button>
-            </div>
-          </div>
-        </div>
-      `).join("") : `<div class="empty">You haven't added any links yet.</div>`}
-    </div>
-  `;
-
-  document.getElementById("addLink").onclick = async () => {
-    const name = document.getElementById("linkName").value.trim();
-    const url = document.getElementById("linkURL").value.trim();
-
-    if (!name || !url) return message("Enter a name and URL.", true);
-    if (!validURL(url)) return message("Enter a valid HTTP or HTTPS URL.", true);
-
-    const { error } = await f0axClient.from("links").insert({
-      user_id: currentUser.id,
-      name,
-      url,
-      icon: document.getElementById("linkIcon").value.trim() || null,
-      description: document.getElementById("linkDescription").value.trim()
-    });
-
-    if (error) return message(error.message, true);
-
-    await renderLinksEditor();
-    message("Link added.");
-  };
-
-  document.querySelectorAll("[data-delete]").forEach(button => {
-    button.onclick = async () => {
-      if (!confirm("Delete this link?")) return;
-
-      const { error } = await f0axClient
-        .from("links")
-        .delete()
-        .eq("id", button.dataset.delete)
-        .eq("user_id", currentUser.id);
-
-      if (error) return message(error.message, true);
-
-      await renderLinksEditor();
-      message("Link deleted.");
-    };
-  });
-
-  document.querySelectorAll("[data-edit]").forEach(button => {
-    button.onclick = async () => {
-      const link = links.find(item => String(item.id) === button.dataset.edit);
-      if (!link) return;
-
-      const name = prompt("Link name:", link.name);
-      if (name === null) return;
-
-      const url = prompt("Link URL:", link.url);
-      if (url === null) return;
-
-      const icon = prompt("Icon (optional):", link.icon || "");
-      if (icon === null) return;
-
-      const description = prompt("Description:", link.description || "");
-      if (description === null) return;
-
-      if (!name.trim() || !validURL(url.trim())) {
-        return message("Invalid name or URL.", true);
-      }
-
-      const { error } = await f0axClient
-        .from("links")
-        .update({
-          name: name.trim(),
-          url: url.trim(),
-          icon: icon.trim() || null,
-          description: description.trim()
-        })
-        .eq("id", link.id)
-        .eq("user_id", currentUser.id);
-
-      if (error) return message(error.message, true);
-
-      await renderLinksEditor();
-      message("Link updated.");
-    };
-  });
-}
-
-/* SERVICES */
-
-async function renderServices() {
-  const identities = currentUser.identities || [];
-
-  const providers = new Set(
-    (currentUser.app_metadata?.providers || []).map(p => p.toLowerCase())
-  );
-
-  identities.forEach(identity => {
-    if (identity.provider) providers.add(identity.provider.toLowerCase());
-  });
-
-  providers.add("email");
-
-  const hidden = profile.services || {};
-
-  const defaults = [
-    {slug:"google",name:"Google",description:"Sign in with Google"},
-    {slug:"discord",name:"Discord",description:"Sign in with Discord"},
-    {slug:"github",name:"GitHub",description:"Sign in with GitHub"},
-    {slug:"email",name:"Email",description:"Email authentication"}
-  ];
-
-  const catalog = defaults.map(item =>
-    serviceCatalog.find(s => s.slug === item.slug) || item
-  );
-
-  page.innerHTML = `
-    <h1>Services</h1>
-    <p class="subtitle">Choose which connected services appear on your public profile. Hiding a service does not disconnect it.</p>
-
-    <div id="servicesList">
-      ${catalog.map(service => {
-        const connected = providers.has(service.slug);
-        const isHidden = hidden[service.slug] === true;
-
-        return `
-          <div class="card row between">
-            <div class="row grow">
-              <div class="item-icon">${escapeHTML(service.name.slice(0,2).toUpperCase())}</div>
-              <div class="grow">
-                <strong>${escapeHTML(service.name)}</strong>
-                <div class="muted">${escapeHTML(service.description || "")}</div>
-                <span class="pill ${connected ? "good" : ""}">
-                  ${connected ? "Connected" : "Not connected"}
-                </span>
-              </div>
-            </div>
-            <div>
-              ${service.slug === "email"
-                ? `<span class="pill good">Always visible</span>`
-                : connected
-                  ? `<button data-service="${escapeHTML(service.slug)}">${isHidden ? "Show" : "Hide"}</button>`
-                  : `<span class="muted">Unavailable</span>`}
-            </div>
-          </div>`;
-      }).join("")}
-    </div>
-  `;
-
-  document.querySelectorAll("[data-service]").forEach(button => {
-    button.onclick = async () => {
-      const slug = button.dataset.service;
-      const updated = {...(profile.services || {})};
-      updated[slug] = updated[slug] !== true;
-
-      const {data,error} = await f0axClient
-        .from("profiles")
-        .update({services:updated})
-        .eq("id",currentUser.id)
-        .select()
-        .single();
-
-      if(error) return message(error.message,true);
-
-      profile = data;
-      await renderServices();
-      message("Service visibility updated.");
-    };
-  });
-}
-
-/* BADGES */
-
-async function renderBadges() {
-  const assigned = Array.isArray(profile.badges) ? profile.badges : [];
-
-  const owned = assigned.map(item => {
-    if (typeof item === "string") return {slug:item,level:1};
-    return item;
-  });
-
-  const badges = owned.map(item => {
-    const definition = badgeCatalog.find(b => b.slug === item.slug);
-    return {...item,definition};
-  }).filter(item => item.definition);
-
-  page.innerHTML = `
-    <h1>Your badges</h1>
-    <p class="subtitle">Badges you've earned or been awarded on F0AX.</p>
-    <div class="muted">${badges.length} badge(s)</div>
-
-    ${badges.length ? badges.map(item => {
-      const badge = item.definition;
-      const level = Number(item.level || 1);
-      const levels = Array.isArray(badge.levels) ? badge.levels : [];
-      const levelInfo = levels.find(l => Number(l.level) === level);
-
-      return `
-        <a href="/b/${encodeURIComponent(badge.slug)}"
-           style="color:inherit" data-route="/b/${encodeURIComponent(badge.slug)}">
-          <div class="card row">
-            <div class="item-icon">
-              ${badge.icon_url
-                ? `<img src="${escapeHTML(badge.icon_url)}" style="width:100%;height:100%;object-fit:cover;border-radius:12px" onerror="this.remove()">`
-                : escapeHTML(badge.name.slice(0,2).toUpperCase())}
-            </div>
-            <div class="grow">
-              <strong>${escapeHTML(badge.name)}</strong>
-              <div class="muted">${escapeHTML(badge.description)}</div>
-              <span class="pill">Level ${level}${levelInfo?.name ? " · " + escapeHTML(levelInfo.name) : ""}</span>
-            </div>
-          </div>
-        </a>`;
-    }).join("") : `<div class="empty">You don't have any badges yet.</div>`}
-  `;
-}
-
-/* STARTUP */
-
-async function start() {
-  if (started) return;
-  started = true;
-
-  try {
-    const {data,error} = await f0axClient.auth.getSession();
-
-    if (error) throw error;
-
-    if (!data.session) {
-      redirectToLogin();
-      return;
-    }
-
-    currentUser = data.session.user;
-    userEmail.textContent = currentUser.email || "";
-
-    await loadProfile();
-    await loadCatalogs();
-    await renderRoute();
-
-  } catch(error) {
-    console.error(error);
-    message(error.message || "Unable to load F0AX account.",true);
-  }
-}
-
-/* KEEP TITLE STABLE */
-
-document.title = "F0AX — Account";
-
-start();
-</script>
 </body>
 </html>
