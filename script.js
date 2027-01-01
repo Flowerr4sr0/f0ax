@@ -202,27 +202,33 @@ async function signInWithProvider(provider) {
 }
 
 function accountPage() {
-  title("Account");
-  const name = profile.display_name || profile.username;
-  app.innerHTML = `
-    <h1>Your F0AX account</h1>
-    <p>Manage your identity, profile and connected services.</p>
-    <section class="card">
-      <div class="profile-head">
-        <img class="avatar" src="${esc(profile.pfp || profile.avatar_url || "")}" alt="" onerror="this.style.visibility='hidden'">
-        <div>
-          <h2>${esc(name)} ${ownedAccountIds.has(currentUser.id) ? '<span class="crown" title="Owned account">♛</span>' : ""}</h2>
-          <p>@${esc(profile.username)}</p>
-          <p class="small">${esc(currentUser.email)}</p>
-        </div>
-      </div>
-    </section>
-    <div class="grid">
-      <a class="item" href="/account/editor" data-link><h3>Profile editor</h3><p>Edit your profile information.</p></a>
-      <a class="item" href="/login/auth" data-link><h3>Connected services</h3><p>Connect Google, GitHub and Discord.</p></a>
-      <a class="item" href="/u/${encodeURIComponent(profile.username)}" data-link><h3>Public profile</h3><p>View your public F0AX profile.</p></a>
-      ${isOwner ? '<a class="item" href="/admin" data-link><h3>Admin Panel</h3><p>Manage accounts you own and services.</p></a>' : ""}
-    </div>`;
+title("Account");
+const name = profile.display_name || profile.username;
+const pfp = profile.pfp || profile.avatar_url;
+app.innerHTML = `
+<section class="card account-card">
+  <div class="account-identity">
+    ${pfp ? `<img class="avatar account-avatar" src="${esc(pfp)}" alt="">` : `<div class="avatar account-avatar avatar-placeholder">${esc(name.slice(0,1).toUpperCase())}</div>`}
+    <div class="account-user"><strong>${esc(name)} ${ownedAccountIds.has(currentUser.id) ? '<span class="crown">♛</span>' : ''}</strong><span>${esc(currentUser.email)}</span></div>
+    <button class="btn" id="accountLogout">Log out</button>
+  </div>
+</section>
+<section class="card account-nav-card">
+  <div class="account-nav-row">
+    <a class="account-tab" href="/u/${encodeURIComponent(profile.username)}" data-link>Profile</a>
+    <a class="account-tab" href="/account/editor" data-link>Editor</a>
+    <a class="account-tab" href="/account/links" data-link>Links</a>
+  </div>
+  <div class="account-nav-row">
+    <a class="account-tab" href="/account/privacy" data-link>Privacy</a>
+    <a class="account-tab" href="/login/auth" data-link>Services</a>
+    ${isOwner ? '<a class="account-tab" href="/admin" data-link>Admin</a>' : '<span class="account-tab disabled-tab">Admin</span>'}
+  </div>
+</section>`;
+$("accountLogout").addEventListener("click", async () => {
+ const { error } = await db.auth.signOut(); if (error) return notify(error.message,true);
+ currentUser=null; profile=null; privateProfile=null; navigate("/");
+});
 }
 
 function editorPage() {
@@ -250,13 +256,15 @@ function editorPage() {
         <textarea id="bio" maxlength="500">${esc(profile.bio || "")}</textarea>
         <button class="btn primary" type="submit">Save profile</button>
       </form>
-      <p class="small">Gender and sexuality are stored in your private profile and are not shown publicly.</p>
+      <p class="small">Gender and sexuality are public by default. Manage visibility in Privacy settings.</p>
     </section>`;
   $("profileForm").addEventListener("submit", async event => {
     event.preventDefault(); clearNotice();
     const username = $("username").value.trim().toLowerCase();
     if (!/^[a-z0-9_]{2,30}$/.test(username)) return notify("Username must be 2–30 characters and use letters, numbers or underscores.", true);
     const changes = {
+      gender: $("gender").value.trim(),
+      sexuality: $("sexuality").value.trim(),
       pfp: $("pfp").value.trim() || null,
       avatar_url: $("pfp").value.trim() || null,
       display_name: $("displayName").value.trim(),
@@ -282,6 +290,21 @@ function editorPage() {
       notify(error.message || "Could not save profile.", true);
     }
   });
+}
+
+async function privacyPage() {
+title("Privacy settings");
+const { data: priv, error } = await db.from("profile_private").select("gender,sexuality").eq("user_id",currentUser.id).maybeSingle();
+if (error) throw error;
+app.innerHTML = `<section class="card"><h1>Privacy</h1><p>Choose which profile details are visible publicly.</p>
+<label class="checkbox-line"><input id="showGender" type="checkbox" checked> Show gender on public profile</label>
+<label class="checkbox-line"><input id="showSexuality" type="checkbox" checked> Show sexuality on public profile</label>
+<button class="btn primary" id="savePrivacy">Save privacy settings</button></section>`;
+$("savePrivacy").addEventListener("click", async () => {
+ const next = {...(profile.privacy || {}), gender: $("showGender").checked, sexuality: $("showSexuality").checked};
+ const {error} = await db.from("profiles").update({privacy:next}).eq("id",currentUser.id);
+ if(error) return notify(error.message,true); profile.privacy=next; notify("Privacy settings saved.");
+});
 }
 
 async function servicesPage() {
@@ -343,6 +366,7 @@ async function linksPage() {
     <section class="card">
       <h2>Add a link</h2>
       <form id="linkForm">
+        <label for="linkIcon">Icon URL (optional)</label><input id="linkIcon" type="url" placeholder="https://example.com/icon.png">
         <label for="linkName">Name</label><input id="linkName" required maxlength="60">
         <label for="linkUrl">URL</label><input id="linkUrl" type="url" placeholder="https://example.com" required>
         <label for="linkDescription">Description</label><input id="linkDescription" maxlength="160">
@@ -353,6 +377,7 @@ async function linksPage() {
       <h2>Saved links (${links.length})</h2>
       <div class="grid">${links.map(link => `
         <div class="item">
+          ${link.icon ? `<img class="link-icon" src="${esc(link.icon)}" alt="">` : ""}
           <strong>${esc(link.name)}</strong><p>${esc(link.description || "")}</p>
           <p class="small">${esc(link.url)}</p>
           <button class="btn danger" data-delete-link="${esc(link.id)}">Delete</button>
@@ -365,6 +390,7 @@ async function linksPage() {
     if (!/^https?:\/\//i.test(url)) return notify("Use a full http:// or https:// URL.", true);
     const { error } = await db.from("links").insert({
       user_id: currentUser.id,
+      icon: $("linkIcon").value.trim() || null,
       name: $("linkName").value.trim(),
       url,
       description: $("linkDescription").value.trim()
@@ -385,46 +411,38 @@ async function linksPage() {
 
 async function publicProfile(username) {
   title("@" + username);
-  const { data: publicProfileData, error } = await db.from("profiles")
-    .select("*").eq("username", username).maybeSingle();
+  const { data: publicProfileData, error } = await db.from("profiles").select("*").eq("username", username).maybeSingle();
   if (error) throw error;
-  if (!publicProfileData) {
-    app.innerHTML = '<section class="card"><h1>Profile not found</h1><p>This F0AX username does not exist.</p></section>';
-    return;
-  }
-  const { data: links, error: linksError } = await db.from("links")
-    .select("id,name,url,description").eq("user_id", publicProfileData.id)
-    .order("created_at", { ascending: true });
+  if (!publicProfileData) { app.innerHTML = '<section class="card"><h1>Profile not found</h1><p>This F0AX username does not exist.</p></section>'; return; }
+  const { data: links, error: linksError } = await db.from("links").select("id,name,url,description,icon").eq("user_id", publicProfileData.id).order("created_at", {ascending:true});
   if (linksError) throw linksError;
-  const providers = ["google", "github", "discord"];
-  const visibleServices = providers.filter(p => publicProfileData.services?.[p] !== false);
-  const isMarkedOwned = isOwner && ownedAccountIds.has(publicProfileData.id);
-  const pfp = publicProfileData.pfp || publicProfileData.avatar_url;
-  app.innerHTML = `
-    <section class="card">
-      ${publicProfileData.banner_url ? `<img class="banner" src="${esc(publicProfileData.banner_url)}" alt="">` : ""}
-      <div class="profile-head">
-        ${pfp ? `<img class="avatar" src="${esc(pfp)}" alt="">` : '<div class="avatar"></div>'}
-        <div>
-          <h1>${esc(publicProfileData.display_name || publicProfileData.username)} ${isMarkedOwned ? '<span class="crown" title="Owned account">♛</span>' : ""}</h1>
-          <p>@${esc(publicProfileData.username)}</p>
-        </div>
+  const providers=["google","github","discord"];
+  const visibleServices=providers.filter(p=>publicProfileData.services?.[p]!==false);
+  const owned=isOwner && ownedAccountIds.has(publicProfileData.id);
+  const pfp=publicProfileData.pfp || publicProfileData.avatar_url;
+  const showGender=publicProfileData.privacy?.gender !== false;
+  const showSexuality=publicProfileData.privacy?.sexuality !== false;
+  app.innerHTML=`
+  <section class="card">
+    <div class="row"><a class="logo" href="/" data-link>F0<span>AX</span></a><span class="pill">ACCOUNT</span></div>
+    <div class="divider"></div>
+    <div class="profile-layout">
+      <div class="profile-details">
+        ${pfp ? `<img class="avatar profile-avatar" src="${esc(pfp)}" alt="">` : '<div class="avatar profile-avatar"></div>'}
+        <h1>${esc(publicProfileData.display_name || publicProfileData.username)} ${owned?'<span class="crown">♛</span>':''}</h1>
+        <p>@${esc(publicProfileData.username)}</p>
+        ${publicProfileData.location?`<p><strong>Location</strong><br>${esc(publicProfileData.location)}</p>`:''}
+        ${showGender && publicProfileData.gender?`<p><strong>Gender</strong><br>${esc(publicProfileData.gender)}</p>`:''}
+        ${showSexuality && publicProfileData.sexuality?`<p><strong>Sexuality</strong><br>${esc(publicProfileData.sexuality)}</p>`:''}
+        ${publicProfileData.bio?`<p><strong>Bio</strong><br>${esc(publicProfileData.bio)}</p>`:''}
       </div>
-      ${publicProfileData.location ? `<p>Location: ${esc(publicProfileData.location)}</p>` : ""}
-      ${publicProfileData.pronouns ? `<p>Pronouns: ${esc(publicProfileData.pronouns)}</p>` : ""}
-      ${publicProfileData.bio ? `<p>${esc(publicProfileData.bio)}</p>` : ""}
-    </section>
-    <section class="card">
-      <h2>Links</h2>
-      <div class="grid">${(links || []).map(link => `
-        <a class="item link-card" href="${esc(link.url)}" target="_blank" rel="noopener noreferrer">
-          <strong>${esc(link.name)}</strong><p>${esc(link.description || "")}</p>
-        </a>`).join("") || '<div class="empty">No public links.</div>'}</div>
-    </section>
-    <section class="card">
-      <h2>Services</h2>
-      <div class="row">${visibleServices.map(p => `<span class="pill">${p[0].toUpperCase() + p.slice(1)}</span>`).join("") || '<span class="empty">No public services.</span>'}</div>
-    </section>`;
+      <aside class="profile-side"><h2>Links</h2>
+        ${(links||[]).map(link=>`<a class="link-card" href="${esc(link.url)}" target="_blank" rel="noopener noreferrer">${link.icon?`<img class="link-icon" src="${esc(link.icon)}" alt="">`:''}<span><strong>${esc(link.name)}</strong><br><small>${esc(link.description||'')}</small></span></a>`).join('') || '<p class="empty">No public links.</p>'}
+        <div class="divider"></div><h2>Services</h2>
+        <div class="row">${visibleServices.map(p=>`<span class="pill">${p[0].toUpperCase()+p.slice(1)}</span>`).join('') || '<span class="empty">No public services.</span>'}</div>
+      </aside>
+    </div>
+  </section>`;
 }
 
 async function adminPage() {
@@ -564,6 +582,7 @@ async function render() {
 
     if (path === "/account" || path === "/accounts") return accountPage();
     if (path === "/account/editor") return editorPage();
+if (path === "/account/privacy") return privacyPage();
     if (path === "/login/auth") return servicesPage();
     if (path === "/account/links") return linksPage();
     if (path === "/admin") return adminPage();
