@@ -1,23 +1,62 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#101116">
+  <meta name="theme-color" content="#0d0d12">
+
+  <meta name="description" content="F0AX — F0 Account eXchange">
   <title>F0AX</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+
   <link rel="stylesheet" href="/styles.css">
+
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <script src="/script.js" defer></script>
 </head>
+
 <body>
+
+  <div class="ambient ambient-one"></div>
+  <div class="ambient ambient-two"></div>
+
   <header class="site-header">
-    <a class="logo" href="/" data-link>F0<span>AX</span></a>
+    <a class="logo" href="/" data-link>
+      F0<span>AX</span>
+    </a>
+
     <nav id="navigation" aria-label="Main navigation"></nav>
   </header>
+
   <main class="container">
-    <div id="message" class="message" role="status" aria-live="polite"></div>
-    <div id="app"><section class="card">Loading F0AX...</section></div>
+    <div
+      id="message"
+      class="message"
+      role="status"
+      aria-live="polite"
+    ></div>
+
+    <div id="app">
+      <section class="card">
+        <div class="loading">
+          <div class="loading-spinner"></div>
+          <p>Loading F0AX...</p>
+        </div>
+      </section>
+    </div>
   </main>
-  <footer>F0AX · F0 Account eXchange · Powered by Supabase</footer>
+
+  <footer>
+    <span class="footer-logo">F0AX</span>
+    <span>F0 Account eXchange</span>
+    <span class="footer-separator">·</span>
+    <span>Powered by Supabase</span>
+  </footer>
+
 </body>
 </html>
